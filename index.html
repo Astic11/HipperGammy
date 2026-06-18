@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Опросник</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <!-- Шаг 1: возраст + пол -->
+  <div id="step1" class="step active">
+    <h2>👤 О себе</h2>
+    <label>Ваш возраст (лет)</label>
+    <input type="number" id="age" min="14" max="65" placeholder="например 25" />
+
+    <label>Ваш пол</label>
+    <div class="radio-group">
+      <label><input type="radio" name="gender" value="male" /> Мужской</label>
+      <label><input type="radio" name="gender" value="female" /> Женский</label>
+    </div>
+
+    <div id="step1-error" class="error"></div>
+    <button class="btn" id="step1-next">Далее →</button>
+  </div>
+
+  <!-- Шаг 2: самооценка -->
+  <div id="step2" class="step">
+    <h2>⭐ Оцените себя</h2>
+    <p style="color:#3a4a62;">Оцените свою внешность по шкале от 1 до 10</p>
+    <div class="rating-buttons" id="self-rating-buttons"></div>
+    <div id="step2-error" class="error"></div>
+    <button class="btn" id="step2-next">Далее →</button>
+  </div>
+
+  <!-- Шаг 3: оценка кандидатов -->
+  <div id="step3" class="step">
+    <h2 id="candidate-title">👀 Оцените кандидата</h2>
+    <div id="candidate-container"></div>
+    <div id="step3-error" class="error"></div>
+    <button class="btn" id="step3-next">Далее →</button>
+    <div class="progress-text" id="candidate-progress">1 / 5</div>
+  </div>
+
+  <!-- Шаг 4: завершение -->
+  <div id="step4" class="step">
+    <div class="done-message">
+      <h2>✅ Спасибо!</h2>
+      <p>Ваши ответы сохранены.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
